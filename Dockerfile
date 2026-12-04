@@ -1,4 +1,4 @@
-FROM alpine:3.24.4 AS build
+FROM alpine:3.25.0 AS build
 
 RUN apk add --no-cache \
         kea-dev \
@@ -10,7 +10,7 @@ COPY Makefile ./
 COPY src/ src/
 RUN make KEA_INCLUDE=/usr/include/kea KEA_LIB=/usr/lib
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN apk add --upgrade --no-cache \
     kea \
     kea-hook-run-script \
